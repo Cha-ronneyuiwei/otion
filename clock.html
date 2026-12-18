@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purple Clock</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; background: #0b0714; }
+  body { padding: 8px; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap {
+    position: relative; overflow: hidden; text-align: center;
+    height: 100%; min-height: 180px; margin: 0 auto;
+    display: flex; flex-direction: column; justify-content: center; align-items: center;
+    padding: 16px; border-radius: 22px; color: #f4eefc;
+    background-color: #1a1028;
+    background-image: radial-gradient(circle at 30% 15%, #4a2a80 0%, #1a1028 60%, #0b0714 100%);
+    border: 1px solid #5b3a99;
+  }
+  .time {
+    font-size: clamp(36px, 14vw, 72px); font-weight: 700; letter-spacing: 2px; line-height: 1.1;
+    font-variant-numeric: tabular-nums; color: #ffffff;
+    text-shadow: 0 0 16px rgba(176, 124, 255, .85);
+  }
+  .sec { color: #c9a6ff; font-size: .5em; }
+  .date { margin-top: 10px; font-size: clamp(13px, 3.6vw, 18px); color: #d9c6f7; }
+  .star { position: absolute; color: #e3d1ff; opacity: .8; }
+  .s1 { top: 14px; left: 22px; font-size: 16px; }
+  .s2 { top: 16px; right: 24px; font-size: 22px; }
+  .s3 { bottom: 16px; left: 30px; font-size: 12px; }
+  .s4 { bottom: 14px; right: 28px; font-size: 16px; }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="star s1">✦</span><span class="star s2">⭐</span>
+    <span class="star s3">✦</span><span class="star s4">✦</span>
+    <div class="time"><span id="hm">--:--</span><span class="sec" id="ss">:--</span></div>
+    <div class="date" id="date"></div>
+  </div>
+<script>
+  function tick() {
+    var now = new Date();
+    var tz = { timeZone: "Asia/Bangkok" };
+    document.getElementById("hm").textContent =
+      now.toLocaleTimeString("en-GB", Object.assign({ hour: "2-digit", minute: "2-digit" }, tz));
+    document.getElementById("ss").textContent =
+      ":" + now.toLocaleTimeString("en-GB", Object.assign({ second: "2-digit" }, tz));
+    document.getElementById("date").textContent =
+      now.toLocaleDateString("th-TH", Object.assign({ weekday: "long", day: "numeric", month: "long" }, tz));
+  }
+  tick(); setInterval(tick, 1000);
+</script>
+</body>
+</html>
